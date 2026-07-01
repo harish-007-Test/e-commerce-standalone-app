@@ -1,0 +1,15 @@
+{
+  "name": "shopapp",
+  "version": "1.0.0",
+  "description": "ShopApp — full-stack e-commerce (Express + React/Vite)",
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,CLIENT -c cyan,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "start": "concurrently -k -n SERVER,CLIENT -c cyan,green \"npm run start --prefix server\" \"npm run dev --prefix client\"",
+    "setup": "npm install && npm install --prefix server && npm install --prefix client",
+    "db:setup": "node server/db/seed.js",
+    "test": "node tests/data-path.test.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
